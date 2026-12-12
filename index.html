@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GASP Stop Review • HorrorFirstPersonGASP</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132c32;--soft:#50646c;--line:#d5dfde;--sea:#006854;--mint:#aef1cc;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:#f1f4f2;color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+button,select,summary{cursor:pointer;font:inherit;color:inherit}
+button,select{border:1px solid #c7d3d1;border-radius:8px;padding:9px 13px;background:white;font-size:14px;font-weight:560}
+button:hover,select:hover{border-color:var(--sea);background:#f4fcf7}
+:focus-visible{outline:3px solid #1887db;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+header{background:#fff;border-bottom:1px solid var(--line)}
+main,.bar{width:min(1130px,92%);margin:auto}
+.bar,.row,.tools,.tag,.logo,.legend,.stat,.nav,.filters{display:flex;align-items:center;gap:12px}
+.bar,.row,.nav{justify-content:space-between}
+.bar{min-height:69px;gap:8px}
+.logo{font-size:18px;letter-spacing:-.55px;font-weight:750;gap:10px}
+.logo svg{width:32px;height:32px}
+.bar button{font-size:13px;padding:6px 11px}
+.soft,.tiny,.tag,.hint,footer{color:var(--soft)}
+.tiny,.tag,.hint,footer{font-size:13px}
+.hero{margin:33px 0 21px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,3vw,35px);font-weight:740;letter-spacing:-1.15px;line-height:1.3;margin-bottom:8px}
+h2{font-size:18px;letter-spacing:-.4px;font-weight:680}
+.tools,.filters,.row{flex-wrap:wrap}
+.tools{gap:8px}
+.primary{background:var(--sea);color:white;border-color:var(--sea)}
+.primary:hover{background:#00503f}
+button svg{vertical-align:middle;margin:-3px 7px 0 0}
+.source{font-size:13px;border:1px solid #dbd5b8;color:#634d16;background:#fff8e3;border-radius:9px;padding:10px 15px;margin-bottom:17px;gap:6px}
+.source strong{font-weight:710}
+.source.own{background:#e0f4ec;border-color:#a4dcca;color:#125345;overflow-wrap:anywhere}
+.link{padding:0;border:0;border-radius:0;color:#075c4c;background:none;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#error{background:#ffe5df;color:#922c22;padding:10px 15px;border-radius:7px;margin:10px 0;overflow-wrap:anywhere}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.filters{padding:19px 22px;gap:22px}
+.filters label{display:flex;gap:9px;align-items:center;min-width:0;max-width:100%;font-size:14px;font-weight:660;white-space:nowrap}
+.filters select{min-width:0;max-width:300px}
+#scope{margin-left:auto}
+.plotArea{display:grid;grid-template-columns:minmax(0,1fr) 273px;border-radius:10px;overflow:hidden;margin:0 11px;background:#112e33;color:#ecfff7}
+.graph{padding:23px 25px 12px;background:linear-gradient(116deg,#11353a,#132d34)}
+.graph .tiny,.detail .tiny{color:#b2c9ca}
+.graph h2{font-size:16px;font-weight:600}
+#tracks{position:relative;margin-top:22px;--columns:115px minmax(0,1fr);--track-gap:16px;--lane-margin:0 16px 0 10px;--axis-height:57px}
+.cursorGrid{position:absolute;inset:0 0 var(--axis-height);display:grid;grid-template-columns:var(--columns);gap:var(--track-gap);pointer-events:none;z-index:6}
+.cursorLane{grid-column:-2;position:relative;margin:var(--lane-margin)}
+.exact-line{position:absolute;top:0;bottom:0;width:2px;background:#fcdd81;transform:translateX(-50%)}
+.exact-label{position:absolute;top:calc(100% + 4px);transform:translateX(-50%);padding:1px 6px;border-radius:4px;background:#fcdd81;color:#382600;font:700 12px/19px var(--mono);white-space:nowrap}
+.exact-dot{position:absolute;z-index:7;top:50%;width:12px;height:12px;pointer-events:none;transform:translate(-50%,-50%);border:2px solid #163137;border-radius:50%;background:#fcdd81;box-shadow:0 0 0 1px #fcdd81}
+.point.current.group:not(:focus-visible){outline:1px dashed #e2efea;outline-offset:3px}
+.inspector{min-width:0;background:#1f4348;padding-bottom:16px}
+#pin{display:block;margin:0 16px;background:#2a5356;border-color:#739b98;color:#effff8;text-align:left}
+#pin:hover{background:#356264}
+.guide,.comparison{margin:0 0 17px;padding:18px 22px}
+.guide{background:#f0faf4;border-color:#a9d3c0}
+.guide .row,.comparison .row{align-items:baseline}
+.guide .tools{margin-top:14px}
+.guide h2,.comparison h2{margin:4px 0}
+#guideStep{font-weight:650;color:#075c4c}
+#guideText p{margin:3px 0 12px}
+.guide-plot{--guide-label:6ch;display:grid;grid-template-columns:var(--guide-label) minmax(0,1fr);gap:6px 12px;padding:10px 13px;background:#173b3f;color:#effff8;border-radius:8px;font:13px/1.5 var(--mono)}
+.guide-plot .mini{position:relative;min-height:24px;background:linear-gradient(transparent 47%,#adc7ca66 47%,#adc7ca66 53%,transparent 53%)}
+.mini span{position:absolute;top:50%;transform:translate(-50%,-50%);min-width:max-content;background:#fcdd81;color:#382600;border-radius:4px;padding:1px 5px}
+.mini-scale{display:flex;justify-content:space-between;color:#c7ded8;font-size:11px}
+.compare-grid{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));margin:10px 0 5px;font-size:13px;border:1px solid #c8dcd2;border-radius:8px;overflow:hidden}
+.compare-row{display:contents}
+.compare-cell{padding:5px 9px;overflow-wrap:anywhere;min-width:0;border-bottom:1px solid #e3ece7}
+.compare-head,.compare-field{font-weight:650}
+.compare-head{background:#dfeee6}
+.compare-value{font-variant-numeric:tabular-nums}
+.compare-notes p{font-size:13px;margin:4px 0}
+#comparison{margin:17px 0 0}
+@media(max-width:510px){.guide,.comparison{padding:12px}.compare-cell{padding:5px;font-size:12px}.guide .tools{gap:6px}.guide .tools button{padding:7px 8px}}
+.track,.axis{display:grid;align-items:center;grid-template-columns:var(--columns);gap:var(--track-gap)}
+.track{height:49px}
+.caption{font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.caption strong{font:600 16px var(--mono)}
+.lane,.marks{position:relative;margin:var(--lane-margin)}
+.lane{height:100%;background-image:linear-gradient(transparent 49%,#ffffff26 49%,#ffffff26 51%,transparent 51%)}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:#adc7ca24}
+.point{position:absolute;top:50%;height:24px;min-width:24px;border:1px solid transparent;display:grid;place-items:center;font:700 11px var(--mono);color:#132d34;padding:0 4px;transform:translate(-50%,-50%);border-radius:15px;z-index:1}
+.point:after{content:"";width:9px;height:9px;background:currentColor;border-radius:100%}
+.point.group:after{display:none}
+.point:hover,.point.current,.point:focus-visible{z-index:5;outline:2px solid white;outline-offset:3px}
+.clip{color:#ff977e}.clear{color:#85e7bc}.unknown{color:#c6cedd}
+.point.clip{background:#ff977e;color:#8b2815}
+.point.clear{background:#85e7bc;color:#115338}
+.point.unknown{background:#c6cedd;color:#404b60}
+.marks{height:var(--axis-height)}
+.marks span{position:absolute;top:32px;transform:translateX(-50%);font:12px var(--mono);color:#bbcecf;white-space:nowrap}
+.detail{padding:22px 21px;background:#1f4348;min-width:0}
+.detail .mark{font:650 19px/1.4 var(--mono);margin:10px 0;overflow-wrap:anywhere}
+.detail .value{font:550 24px var(--mono);letter-spacing:-1px}
+.detail .smallRow{font-size:13px;margin:11px 0;display:flex;align-items:center;justify-content:space-between;gap:7px}
+.detail .smallRow strong{font:550 14px var(--mono)}
+.detail .indicator{display:inline-block;font-size:12px;border:1px solid currentColor;padding:2px 8px;border-radius:30px}
+.detail hr{border:0;border-top:1px solid #ffffff27;margin:16px 0}
+.hint{padding:14px 23px;line-height:1.6}
+.log{margin-top:17px}
+.logTop,.nav{padding:16px 22px}
+.logTop select{padding:6px 9px;font-size:13px}
+.scroller{overflow-x:auto}
+table{border-collapse:collapse;text-align:left;font:14px var(--mono);width:100%;white-space:nowrap}
+td,th{padding:12px 22px;border-top:1px solid #e4eae8}
+th{background:#f6f8f7;font:500 12px system-ui,"Microsoft YaHei",sans-serif;color:#436067}
+td button.link{font:600 14px var(--mono)}
+tr.active{background:#e5f5ef}
+td.clip{color:#a1331b}td.clear{color:#08604d}td.unknown{color:#54637d}
+td:last-child{font:600 13px system-ui,"Microsoft YaHei",sans-serif}
+.nav{border-top:1px solid #e4eae8;padding:12px 22px}
+.nav button{padding:4px 13px}
+details{font-size:14px;margin-top:17px;padding:15px 22px}
+summary{font-weight:620}
+details p{margin-top:11px}
+code{font:13px var(--mono);overflow-wrap:anywhere}
+#template{margin-right:5px}
+#lang,.nav button{min-height:36px}
+.logTop .tiny{margin-right:auto}
+#rows button.link{min-height:26px}
+#rows td:nth-child(-n+2),#rows button.link{max-width:22ch;white-space:normal;overflow-wrap:anywhere}
+.detail .smallRow strong,.detail .value{min-width:0;overflow-wrap:anywhere}
+.detail .smallRow strong{text-align:right}
+#scope,#pages{font-variant-numeric:tabular-nums}
+.detail .primaryValue{color:var(--mint)}
+button,select,summary{touch-action:manipulation}
+footer{margin:23px 0 34px;line-height:1.75}
+[hidden]{display:none!important}
+@media(max-width:800px){
+.plotArea{grid-template-columns:minmax(0,1fr)}
+.graph,.detail{padding:17px}
+#tracks{--columns:106px minmax(0,1fr)}
+.detail .mark{font-size:16px}
+.detail .smallRow{margin:7px 0}
+.detail hr{margin:10px 0}
+.bar .tag,.desktop{display:none}
+.filters{gap:11px;padding:14px}
+.filters label{width:100%;justify-content:space-between}
+.filters select{max-width:70%}
+.hero{margin:23px 0 16px}
+.logo{font-size:16px}.source{padding:11px}
+#scope{margin-left:0}
+.nav,.logTop,.hint,details{padding:12px}
+th,td{padding:10px 12px}
+}
+@media(max-width:620px){
+.hero .tools{gap:8px}
+.hero .tools button{padding:7px 9px}
+.hero .tools #template{padding:4px 0}
+.logTop .tiny{order:3;width:100%}
+.logTop{gap:5px}
+table,tbody{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:8px;border-top:1px solid #d5dfde}
+td{display:flex;flex-direction:column;border:none;padding:0;white-space:normal;overflow-wrap:anywhere;align-items:start;font-size:13px}
+td:before{content:attr(data-label);font:12px system-ui,sans-serif;color:#436067}
+td:last-child{grid-area:1/3}
+#rows button.link{max-width:100%;text-align:left}
+#rows td:nth-child(-n+2){max-width:100%}
+.nav{flex-wrap:wrap}
+}
+@media(max-width:430px){
+#tracks{--columns:minmax(0,1fr);--track-gap:0;--lane-margin:0 24px}
+.track{height:auto}
+.lane{height:44px}
+.caption{justify-content:flex-start;gap:10px}
+#tracks{margin-top:16px}
+.graph{padding:16px 14px}
+.filters select{max-width:68%}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006854"/><path d="M7 12h8v12H7m22-12h-8v12h8" stroke="#aaf8cb" fill="none" stroke-width="2.5"/><circle cx="18" cy="18" r="3" fill="white"/></svg>GASP Stop Review</div>
+<div class="tools"><span class="tag" data-t="Local processing · No uploads|本机处理 · 不上传文件"></span><button id="lang"></button></div>
+</div></header>
+<main>
+<section class="row hero"><div>
+<h1 data-t="Review first-person clipping on stop|第一人称急停穿模复核"></h1>
+<p class="soft" data-t="Compare manual observations by animation time or time since release.|按动画播放时间或松键后经过的时间，对照人工复核结果。"></p></div>
+<div class="tools">
+<button id="guideStart" aria-expanded="false" aria-controls="guided" data-t="Try Guided Demo|体验引导演示"></button>
+<button class="link" id="template" data-t="Blank template ↓|空白模板 ↓"></button>
+<button id="save" data-t="Example CSV ↓|示例 CSV ↓"></button>
+<button class="primary" id="load"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg><span data-t="Open CSV…|打开 CSV…"></span></button>
+<input id="file" type="file" accept=".csv,text/csv" hidden>
+</div></section>
+<div class="source row" id="source"><strong id="sourceText"></strong><button id="reset" class="link"></button></div>
+<div id="error" role="alert" hidden></div>
+<section class="panel guide" id="guided" aria-labelledby="guideTitle" hidden>
+<div class="row"><h2 id="guideTitle" tabindex="-1" data-t="Guided Demo|引导演示"></h2>
+<span class="tiny" data-t="Synthetic demo · Demo_Stop_Right · Batch A|合成示例 · Demo_Stop_Right · A 批次"></span></div>
+<div id="guideStep" aria-live="polite"></div>
+<div id="guideText"></div>
+<div class="tools">
+<button id="guidePrev" data-t="Previous|上一步"></button>
+<button class="primary" id="guideNext"></button>
+<button id="guideSkip" data-t="Skip demo|跳过演示"></button>
+<button id="guideExit" data-t="Exit|退出"></button>
+<button id="guideRestart" class="link" data-t="Restart|重新体验"></button>
+</div>
+</section>
+<section class="panel">
+<div class="filters">
+<label><span data-t="Sequence|动画片段"></span><select id="sequence"></select></label>
+<label><span data-t="Batch|批次"></span><select id="batch"></select></label>
+<label><span data-t="Time axis|时间轴"></span><select id="clock"></select></label>
+<span class="tiny" id="scope" aria-live="polite"></span>
+</div>
+<div class="plotArea">
+<div class="graph">
+<div class="row"><h2 id="axisTitle"></h2><span class="tiny" data-t="Select a dot to inspect|点击圆点查看记录"></span></div>
+<div id="tracks" role="group" aria-labelledby="axisTitle"></div>
+<div class="tiny" id="missing"></div>
+</div>
+<div class="inspector"><div class="detail" id="detail" aria-live="polite"></div><button id="pin" aria-controls="comparison" hidden></button></div>
+</div>
+<div class="hint" data-t="The gold line marks the selected trial’s time. Batches share a scale within each sequence. Neither clock can determine a Pose Search exclusion range.|金色线标出所选试次的时间，同一动画的各批次共用刻度。两种时间都无法直接确定 Pose Search 排除区间。"></div>
+</section>
+<section class="panel comparison" id="comparison" aria-labelledby="compareTitle" hidden>
+<div class="row"><h2 id="compareTitle" data-t="Trial comparison|双试次对比"></h2>
+<button id="clearCompare" class="link" data-t="Clear comparison|清空对比"></button></div>
+<p id="compareStatus" class="tiny" aria-live="polite"></p>
+<div id="compareBody"></div>
+</section>
+<section class="panel log">
+<div class="row logTop"><h2 data-t="Trial log|逐次复核记录"></h2>
+<span class="tiny" data-t="This filter affects only the table.|筛选仅影响下表。"></span>
+<select id="result" aria-label="Filter table / 筛选表格"></select></div>
+<div class="scroller"><table aria-label="Trial log / 逐次复核记录"><thead><tr>
+<th data-t="Batch|批次"></th><th data-t="Trial|试次"></th><th data-t="Playback (s)|播放时间（秒）"></th><th data-t="After release (s)|松键后（秒）"></th><th data-t="Pitch|俯仰角"></th><th data-t="Review|复核结果"></th>
+</tr></thead><tbody id="rows"></tbody></table></div>
+<div class="nav"><span class="tiny" id="pages" aria-live="polite"></span><div class="tools"><button id="prev" aria-label="Previous / 上一页">←</button><button id="next" aria-label="Next / 下一页">→</button></div></div>
+</section>
+<details class="panel" id="help">
+<summary data-t="How to record a stop and prepare your CSV|怎样记录一次急停并制作 CSV"></summary>
+<p data-t="1. Use one row per stop. Pick a consistent review window after releasing forward input. Mark clip only if footage shows the body interior in view. Use clear only when the reviewed interval shows no intrusion. Mark missing or ambiguous frames unknown.|1. 每次松开前进键后，检查统一时长的画面，每次急停只记一行。看见身体内面入镜记 clip，复核范围内未见记 clear，关键画面缺失或无法判断记 unknown。"></p>
+<p data-t="2. For a clip, record the first confirmed frame. Otherwise choose a consistent reference frame. Log its active sequence, playback time, elapsed time since release and camera pitch. Leave unmeasured values blank. A stop can span several clips. A single frame cannot establish the cause.|2. 穿模试次记录首次确认的那一帧，其他试次用约定的参考帧。填入该帧的动画名、动画播放时间、松键后经过的时间和相机俯仰角。缺失值留空。一次急停可能切换多段动画，单帧不能证明原因。"></p>
+<p data-t="3. Use the example header below. UTF-8 CSV, up to 2,500 trials and 2 MiB. Each batch and trial pair must be unique. Import replaces the view only. Reloading clears local data.|3. 按下列列名制作 UTF-8 CSV，最多 2,500 次、2 MiB。同一批次内试次编号不能重复。打开文件只替换当前视图，刷新页面会清除导入的数据。"></p>
+<p><code>batch,trial,sequence,selected_time_s,release_elapsed_s,pitch_deg,result</code></p>
+<button class="link" id="blank" data-t="Download a blank CSV template|下载空白 CSV 模板"></button>
+</details>
+<footer>HorrorFirstPersonGASP &nbsp; / &nbsp; Stop Review v0.3.0-rc.2 &nbsp; · &nbsp; <span data-t="Manual annotations only. Independent tool. No Unreal Engine installation required.|仅汇总人工标注。独立离线工具，无需安装虚幻引擎。"></span></footer>
+</main>
+<script id="engine">
+// One CSV row per stop trial. Unknown outcomes stay separate from reviewed stops.
+function parseTrials(csvText) {
+  const names = ['batch', 'trial', 'sequence', 'selected_time_s',
+    'release_elapsed_s', 'pitch_deg', 'result'];
+  const fail = (line, message, cn) => {
+    const error = new Error('Line ' + line + ': ' + message);
+    error.zhMessage = '第 ' + line + ' 行，' + cn;
+    throw error;
+  };
+  if (typeof csvText !== 'string') fail(1, 'Expected CSV text.', '请输入 CSV 文本。');
+  const text = csvText.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+
+  // Track physical line numbers even when quoted fields contain newlines.
+  function* records() {
+    let line = 1, start = 1, fields = [], field = '';
+    let quoted = false, closed = false;
+    for (let i = 0; i <= text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === undefined) fail(start, 'Unclosed quoted field.', '引号未闭合。');
+        if (ch === '"' && text[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else if (ch === '"') {
+          quoted = false;
+          closed = true;
+        } else {
+          if (ch === '\n') line++;
+          field += ch;
+        }
+      } else if (ch === ',' || ch === '\n' || ch === undefined) {
+        fields.push(field.trim());
+        field = '';
+        if (ch === ',') {
+          if (fields.length >= names.length) fail(start, 'Too many columns.', '列数超过七列。');
+        } else {
+          if (fields.length > 1 || fields[0] || closed) yield {line: start, fields};
+          fields = [];
+          start = ++line;
+        }
+        closed = false;
+      } else if (closed) {
+        fail(line, 'Unexpected text after closing quote.', '结束引号后有其他字符。');
+      } else if (ch === '"') {
+        if (field.length) fail(line, 'Unexpected quote in unquoted field.', '字段中有未转义的引号。');
+        quoted = true;
+      } else {
+        field += ch;
+      }
+      if (field.length > 128) fail(start, 'Field exceeds 128 characters.', '字段超过 128 个 UTF-16 代码单元。');
+    }
+  }
+
+  function numeric(line, name, value, min, max) {
+    if (!value) return null;
+    const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+    const x = Number(value);
+    if (!decimal.test(value) || !Number.isFinite(x) ||
+        (x === 0 && /[1-9]/.test(value.split(/[eE]/)[0]))) {
+      fail(line, `Invalid number in ${name}.`, `${name} 需要有效的数字。`);
+    }
+    if (x < min || x > max) fail(line, `${name} must be between ${min} and ${max}.`,
+      `${name} 的取值范围是 ${min} 到 ${max}。`);
+    return x;
+  }
+
+  const rows = [], seen = new Set();
+  let header;
+  for (const {line, fields} of records()) {
+    if (!header) {
+      if (fields.length !== names.length || !names.every(name => fields.includes(name))) {
+        fail(line, 'Expected these columns exactly once: ' + names.join(', '),
+          '以下各列应各出现一次：' + names.join(', '));
+      }
+      header = fields;
+      continue;
+    }
+    if (fields.length !== names.length) fail(line, 'Expected seven columns.', '每行应有七列。');
+    if (rows.length >= 2500) fail(line, 'Maximum 2500 trials per file.', '每个文件最多 2500 次试验。');
+    if (fields.some(value => /[\x00-\x08\x0B-\x1F\x7F]/.test(value))) {
+      fail(line, 'Unexpected control character.', '存在无效的控制字符。');
+    }
+    const row = Object.fromEntries(header.map((name, i) => [name, fields[i]]));
+    if (!row.batch || !row.trial) fail(line, 'Both batch and trial are required.', '批次和试次均为必填项。');
+    const key = JSON.stringify([row.batch, row.trial]);
+    if (seen.has(key)) fail(line, 'Duplicate batch and trial. Use one row per stop.', '同一批次内试次编号重复。每次急停只保留一行。');
+    seen.add(key);
+    if (!['clip', 'clear', 'unknown'].includes(row.result)) {
+      fail(line, 'Use clip, clear or unknown for result.', 'result 仅接受小写 clip、clear 或 unknown。');
+    }
+    for (const name of ['selected_time_s', 'release_elapsed_s']) {
+      row[name] = numeric(line, name, row[name], 0, 86400);
+    }
+    row.pitch_deg = numeric(line, 'pitch_deg', row.pitch_deg, -90, 90);
+    if (row.selected_time_s !== null && !row.sequence) {
+      fail(line, 'A selected time requires an animation sequence.', '填写动画播放时间时必须提供动画名称。');
+    }
+    rows.push(row);
+  }
+  if (!header) fail(1, 'Missing CSV header.', '缺少 CSV 表头。');
+  if (!rows.length) fail(1, 'Add at least one trial after the header.', '表头后请至少填写一条记录。');
+  return rows;
+}
+
+function summarizeTrials(rows) {
+  const counts = {total: rows.length, clip: 0, clear: 0, unknown: 0};
+  for (const row of rows) counts[row.result]++;
+  return counts;
+}
+
+</script>
+<script id="sample" type="text/plain">batch,trial,sequence,selected_time_s,release_elapsed_s,pitch_deg,result
+A,T01,Demo_Stop_Right,0.24,0.17,0,clear
+A,T02,Demo_Stop_Right,0.46,0.31,-70,clear
+A,T03,Demo_Stop_Right,0.79,0.22,-80,clip
+A,T04,Demo_Stop_Right,0.91,0.35,-80,clip
+A,T05,Demo_Stop_Right,1.03,0.26,-70,clip
+A,T06,Demo_Stop_Right,1.08,0.39,-80,unknown
+A,T07,Demo_Stop_Right,1.31,0.32,-70,clear
+A,T08,Demo_Stop_Right,1.55,0.35,-80,clear
+B,T01,Demo_Stop_Right,0.18,0.09,0,clear
+B,T02,Demo_Stop_Right,0.38,0.22,-70,clear
+B,T03,Demo_Stop_Right,0.62,0.25,-80,clear
+B,T04,Demo_Stop_Right,0.77,0.41,-80,unknown
+B,T05,Demo_Stop_Right,1.18,0.38,-70,clear
+B,T06,Demo_Stop_Right,1.40,0.29,-80,clear
+B,T07,Demo_Stop_Right,1.64,0.20,-70,clear
+B,T08,Demo_Stop_Right,1.74,0.24,-80,clear
+A,T09,Demo_Stop_Left,0.28,0.11,0,clear
+A,T10,Demo_Stop_Left,0.68,0.22,-70,clear
+A,T11,Demo_Stop_Left,1.17,0.31,-80,unknown
+A,T12,Demo_Stop_Left,1.44,0.39,-80,clear
+B,T09,Demo_Stop_Left,0.43,0.15,0,clear
+B,T10,Demo_Stop_Left,0.72,0.33,-70,clear
+B,T11,Demo_Stop_Left,1.06,0.38,-80,clear
+B,T12,Demo_Stop_Left,,,-80,unknown
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const node = (tag, value, cls) => {
+  const el = document.createElement(tag);
+  if (value !== undefined) el.textContent = value;
+  if (cls) el.className = cls;
+  return el;
+};
+let zh = /^zh/i.test(navigator.language);
+const T = (en, cn) => zh ? cn : en;
+const states = ['clip','clear','unknown'];
+const label = s => ({clip:T('Clipping','出现穿模'),clear:T('No clip seen','未见穿模'),unknown:T('Unknown','无法判断')})[s];
+const sec = x => x === null ? '—' : (x > 0 && x < .001 ? String(x) : x.toFixed(3));
+const pitch = x => x === null ? '—' : x+'°';
+const demo = $('sample').textContent;
+const demoRows = parseTrials(demo);
+let dataset = demoRows, fileName = '', subset = [], chosen = null, page = 0;
+const pageSize = 6;
+const playback = 'selected_time_s', elapsed = 'release_elapsed_s';
+let importError = null, matchesDemo = false;
+let pins = [], guideIndex = 0;
+let cursor;
+function showError(error) {
+  importError = error;
+  $('error').hidden = !error;
+  $('error').textContent = error ?
+    T('Import failed. Previous data kept. ', '导入失败，保留上一次数据。') +
+    T(error.message, error.zhMessage) : '';
+}
+function options(el, items, value) {
+  el.replaceChildren(...items.map(([v,t]) => new Option(t,v)));
+  if(items.some(pair => pair[0]===value)) el.value=value;
+}
+function localize(reset = false) {
+  document.documentElement.lang = zh ? 'zh-Hans' : 'en';
+  $('lang').textContent = T('中文','English');
+  document.querySelectorAll('[data-t]').forEach(el => {
+    el.textContent = T(...el.dataset.t.split('|'));
+  });
+  showError(importError);
+  const preferred = !dataset.some(r => r[playback] !== null) && dataset.some(r => r[elapsed] !== null)
+    ? elapsed : playback;
+  options($('clock'), [[playback,T('Playback','动画播放')], [elapsed,T('After release','松键后')]],
+    reset ? preferred : $('clock').value);
+  const seqs = [...new Set(dataset.map(d => d.sequence))];
+  options($('sequence'), seqs.map(s=>[s,s || T('(Missing sequence)','（未记录动画）')]),
+    reset?seqs[0]:$('sequence').value);
+  updateBatches(reset?'':$('batch').value);
+  options($('result'), [['',T('Table · All results','表格 · 全部结果')],...states.map(s=>[s,label(s)])],reset?'':$('result').value);
+  $('source').classList.toggle('own',!!fileName);
+  $('sourceText').textContent=fileName ? T('Local CSV · ','本地 CSV · ')+fileName :
+    T('Synthetic demo · 24 trial records across two sequences. No game data included.',
+    '合成示例 · 共 24 次急停，分属两段动画。未使用真实游戏数据。');
+  if (fileName && matchesDemo) $('sourceText').textContent += T(' · Synthetic demo',' · 合成示例');
+  $('reset').textContent=fileName?T('Back to demo','返回示例'):T('CSV format and guide','查看 CSV 格式与记录方法');
+  refresh(reset);
+  renderComparison();
+  if (!$('guided').hidden) renderGuide();
+}
+function updateBatches(value) {
+  const keys = new Set(dataset.filter(d=> d.sequence===$('sequence').value).map(d=>d.batch));
+  options($('batch'),[['',T('All batches','全部批次')],...[...keys].map(k=>[k,k])],value);
+}
+function refresh(reset=true) {
+  subset=dataset.filter(d=> d.sequence===$('sequence').value &&
+    (!$('batch').value || d.batch===$('batch').value));
+  $('scope').textContent=T(subset.length+' of '+dataset.length+' trials in view',
+    '当前 '+subset.length+' 次 / 全部 '+dataset.length+' 次');
+  if(reset) {
+    chosen=subset.find(d=>d.result==='clip') || subset[0];
+    $('result').value='';
+    page=Math.floor(subset.indexOf(chosen)/pageSize);
+  }
+  draw(); detail(); table();
+}
+function selectRecord(d,fromPlot=false) {
+  chosen=d;
+  if(fromPlot) {
+    $('result').value='';
+    page=Math.floor(subset.indexOf(d)/pageSize);
+  }
+  for(const b of document.querySelectorAll('.point')) {
+    b.classList.toggle('current', b.trials.includes(chosen));
+    b.setAttribute('aria-pressed',String(b.trials.includes(chosen)));
+  }
+  updateCursor(); detail();
+  if (fromPlot) table();
+  else {
+    // Keep the activated button in the DOM for keyboard navigation.
+    for (const row of $('rows').children) {
+      row.classList.toggle('active',row.record===chosen);
+      row.children[1].children[0].setAttribute('aria-pressed', String(row.record===chosen));
+    }
+  }
+}
+function draw() {
+  const counts=summarizeTrials(subset);
+  const clock=$('clock').value;
+  $('axisTitle').textContent=clock===playback ?
+    T('Animation playback time (s)','动画播放时间（秒）') :
+    T('Time after release (s)','松键后经过的时间（秒）');
+  // Keep positions comparable as the batch filter changes.
+  const series=dataset.filter(d=>d.sequence===$('sequence').value);
+  const extent=Math.max(0,...series.map(d=>d[clock]??0));
+  const raw=Math.max(extent,.01)/4;
+  const scale=10**Math.floor(Math.log10(raw));
+  const step=scale*[1,1.25,1.5,2,2.5,3,4,5,6,7.5,8,10].find(x=>x*scale>=raw);
+  const end=step*4;
+  const root=$('tracks');
+  root.replaceChildren();
+  const dots = new Map();
+  for(const s of states) {
+    const track=node('div',undefined,'track');
+    const col=node('div',undefined,'caption '+s);
+    col.append(node('span',label(s)),node('strong',counts[s]));
+    const lane=node('div',undefined,'lane');
+    track.append(col,lane);root.append(track);
+    for(let i=0;i<5;i++) {
+      const tick=node('span',undefined,'tick');
+      tick.style.left=(i*25)+'%'; lane.append(tick);
+    }
+    const records=subset.filter(d=>d.result===s && d[clock]!==null)
+      .sort((a,b)=>a[clock]-b[clock]);
+    // Group crowded dots using the current plot width. Keep all original trials in the table.
+    const gap = Math.min(1,Math.max(32,String(records.length).length*8+16)/Math.max(lane.clientWidth,1));
+    const groups=[];
+    for(const d of records) {
+      const x=d[clock]/end;
+      let g=groups[groups.length-1];
+      if(!g || x-g.x>=gap) {g={x,items:[]};groups.push(g)}
+      g.items.push(d);
+    }
+    for(const group of groups) {
+      const g=group.items, many=g.length>1;
+      const b=node('button',many?String(g.length):undefined,
+        'point '+s+(many?' group':'')+(g.includes(chosen)?' current':''));
+      b.trials=g;
+      b.style.left=group.x*100+'%';
+      b.title=label(s)+' · '+(many? T('Click to cycle through ','逐次切换 ')+g.length+T(' trials',' 条记录')+' · ':
+        g[0].batch+' / '+g[0].trial+' · ')+sec(g[0][clock])+(many?' – '+sec(g[g.length-1][clock]):'')+' s';
+      b.setAttribute('aria-label',b.title);
+      b.setAttribute('aria-pressed',String(g.includes(chosen)));
+      b.onclick=()=>selectRecord(g[(g.indexOf(chosen)+1)%g.length],true);
+      lane.append(b);
+    }
+    const dot = node('span',undefined,'exact-dot');
+    dot.setAttribute('aria-hidden','true');
+    lane.append(dot);
+    dots.set(s,dot);
+  }
+  const axis=node('div',undefined,'axis'), marks=node('div',undefined,'marks');
+  for(let i=0;i<5;i++) {
+    const mark=node('span',+(i*step).toPrecision(6));
+    mark.style.left=(i*25)+'%'; marks.append(mark);
+  }
+  axis.append(node('span'),marks);root.append(axis);
+  // Show fewer labels when adjacent numbers would collide.
+  const width=marks.clientWidth;
+  const needed=Math.max(...Array.from(marks.children,el=>el.textContent.length))*8+6;
+  const stride=width<2*needed?4:width<4*needed?2:1;
+  Array.from(marks.children).forEach((mark,i)=>{mark.hidden=i%stride!==0});
+  const n=subset.filter(d=>d[clock]===null).length;
+  axis.hidden=n===subset.length;
+  const overlay = node('div',undefined,'cursorGrid');
+  overlay.setAttribute('aria-hidden','true');
+  const cursorLane = node('div',undefined,'cursorLane');
+  const line = node('div',undefined,'exact-line'), tag = node('span',undefined,'exact-label');
+  cursorLane.append(line,tag);
+  overlay.append(cursorLane);
+  root.append(overlay);
+  cursor = {overlay,line,tag,dots,end,clock};
+  updateCursor();
+  $('missing').textContent=n?T(n+' trial(s) lack this time. See the table or switch the time axis.',n+' 次缺少当前时间，请查看表格或切换时间轴。'):
+    T('Click a numbered dot repeatedly to cycle through its trials.','重复点击带数字的圆点，逐次查看记录。');
+}
+function updateCursor() {
+  const {overlay,line,tag,dots,end,clock} = cursor;
+  const value = chosen?.[clock] ?? null;
+  const position = value === null ? '' : 100 * value / end + '%';
+  overlay.hidden = value === null;
+  line.style.left = position;
+  tag.textContent = value === null ? '' : exactSeconds(value);
+  const half = Math.ceil(tag.textContent.length * 3.65 + 7)+'px';
+  tag.style.left = position ? 'clamp('+half+', '+position+', calc(100% - '+half+'))' : '';
+  for (const [state,dot] of dots) {
+    dot.hidden = value === null || state !== chosen.result;
+    dot.style.left = position;
+  }
+}
+const seconds = value => sec(value)+(value===null?'':' s');
+function exactSeconds(value) {
+  if (value === null) return '—';
+  const rounded = sec(value);
+  return (+rounded === value ? rounded : String(value))+' s';
+}
+function detail() {
+  const d=chosen, box=$('detail');box.replaceChildren();
+  const byRelease=$('clock').value===elapsed;
+  const primary=byRelease?elapsed:playback;
+  const secondary=byRelease?playback:elapsed;
+  updatePin();
+  if(!d) return;
+  box.append(node('span',label(d.result),'indicator '+d.result),node('div',d.batch+' / '+d.trial,'mark'),
+    node('div',byRelease?T('After release','松键后'):T('Animation playback time','动画播放时间'),'tiny'),
+    node('div',seconds(d[primary]),'value primaryValue'),node('hr'));
+  for(const [k,v] of [[byRelease?T('Playback','动画播放'):T('After release','松键后'),seconds(d[secondary])],
+    [T('Camera pitch','相机俯仰角'),pitch(d.pitch_deg)]]) {
+    const row=node('div',undefined,'smallRow');
+    row.append(node('span',k,'tiny'),node('strong',v));box.append(row);
+  }
+}
+function table() {
+  const data=subset.filter(d=>!$('result').value||d.result===$('result').value);
+  const root=$('rows');root.replaceChildren();
+  const headers=document.querySelectorAll('thead th');
+  for(const d of data.slice(page*pageSize,(page+1)*pageSize)) {
+    const tr=node('tr');
+    tr.classList.toggle('active',d===chosen);
+    const id=node('td'), b=node('button',d.trial,'link');
+    tr.record=d;
+    b.setAttribute('aria-pressed',String(d===chosen));
+    b.onclick=()=>selectRecord(d);
+    id.append(b);
+    tr.append(node('td',d.batch),id,node('td',sec(d.selected_time_s)),node('td',sec(d.release_elapsed_s)),
+      node('td',pitch(d.pitch_deg)),node('td',label(d.result),d.result));
+    Array.from(tr.children).forEach((cell,i)=>{cell.dataset.label=headers[i].textContent});
+    root.append(tr);
+  }
+  $('pages').textContent=data.length?(page*pageSize+1)+'–'+Math.min((page+1)*pageSize,data.length)+' / '+data.length :
+    T('No trials with this result.','本筛选条件下无记录。');
+  $('prev').disabled=page===0;
+  $('next').disabled=(page+1)*pageSize>=data.length;
+}
+function download(text,name) {
+  const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+  const a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+$('save').onclick=()=>download(demo,'example.csv');
+$('template').onclick=$('blank').onclick=()=>download(demo.split('\n')[0]+'\n','template.csv');
+$('lang').onclick=()=>{zh=!zh;localize()};
+$('sequence').onchange=()=>{updateBatches('');refresh()};
+$('batch').onchange=()=>refresh();
+$('clock').onchange=()=>{draw();detail()};
+$('result').onchange=()=>{page=0;table()};
+$('prev').onclick=()=>{page--;table()};
+$('next').onclick=()=>{page++;table()};
+$('load').onclick=()=>$('file').click();
+$('reset').onclick=()=>{
+  showError(null);
+  if(fileName) {dataset=demoRows;fileName='';pins=[];localize(true)}
+  else {$('help').open=true;$('help').scrollIntoView({block:'center'})}
+};
+$('file').onchange=async ev=>{
+  const file=ev.target.files[0];if(!file)return;
+  ev.target.value='';
+  showError(null);
+  $('reset').disabled=$('load').disabled=true;
+  try {
+    if(file.size>2097152) {
+      showError({message:'File exceeds 2 MiB.',zhMessage:'文件超过 2 MiB。'});
+      return;
+    }
+    const csv=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    const rows=parseTrials(csv);
+    matchesDemo=csv.replace(/\r\n?/g,'\n').trim()===demo.trim();
+    dataset=rows;
+    pins=[];
+    fileName=file.name;
+    localize(true);
+  } catch(err) {
+    showError(err.zhMessage ? err : {
+      message:'Cannot read file. Save it as UTF-8 CSV and try again.',
+      zhMessage:'无法读取文件，请另存为 UTF-8 CSV 后重试。'
+    });
+  } finally {$('reset').disabled=$('load').disabled=false}
+};
+function updatePin() {
+  const button = $('pin');
+  const pinned = pins.includes(chosen);
+  button.hidden = !chosen;
+  button.disabled = pins.length === 2 && !pinned;
+  button.setAttribute('aria-pressed',String(pinned));
+  button.textContent = pinned ? T('Remove from comparison','从对比中移除') :
+    button.disabled ? T('Comparison full','已选两次') :
+    T('Add to comparison','加入对比');
+}
+function renderComparison() {
+  const panel = $('comparison'), body = $('compareBody');
+  panel.hidden = !pins.length;
+  $('compareStatus').textContent = pins.length === 1 ?
+    T('1 of 2 selected. Choose another trial, then add it to comparison.','已选 1 / 2。选择另一条试次，再将它加入对比。') :
+    T('2 of 2 selected. Δ shows the absolute difference.','已选 2 / 2。Δ 表示绝对差值。');
+  renderPair(body,pins);
+}
+function renderPair(root, pair) {
+  root.replaceChildren();
+  if (!pair.length) return;
+  const [a,b] = pair;
+  const grid = node('div',undefined,'compare-grid');
+  grid.setAttribute('role','table');
+  grid.setAttribute('aria-label',T('Trial comparison values','双试次对比数值'));
+  const append = (name, values, head = false) => {
+    const row = node('div',undefined,'compare-row');
+    row.setAttribute('role','row');
+    [name,...values].forEach((value,index) => {
+      const cell = node('div',value,'compare-cell '+(head?'compare-head':index===0?'compare-field':'compare-value'));
+      cell.setAttribute('role',head?'columnheader':index===0?'rowheader':'cell');
+      row.append(cell);
+    });
+    grid.append(row);
+  };
+  const text = (name,key,format) => append(name,[
+    a[key] ? format(a[key]) : '—', b?.[key] ? format(b[key]) : '—', '—'
+  ]);
+  const measure = (name,key,format) => {
+    const left = a[key], right = b?.[key] ?? null;
+    const delta = left === null || right === null ? null : Math.abs(left-right);
+    // Round arithmetic noise without losing the precision of small measurements.
+    append(name,[format(left),format(right),format(delta === null ? null : +delta.toPrecision(12))]);
+  };
+  append(T('Field','字段'),[T('Trial 1','试次 1'),T('Trial 2','试次 2'),'Δ'],true);
+  text(T('Trial ID','试次编号'),'trial',String);
+  text(T('Batch','批次'),'batch',String);
+  text(T('Sequence','动画片段'),'sequence',String);
+  measure(T('Playback','动画播放'),playback,exactSeconds);
+  measure(T('After release','松键后'),elapsed,exactSeconds);
+  measure(T('Camera pitch','相机俯仰角'),'pitch_deg',pitch);
+  text(T('Result','人工结果'),'result',label);
+  const notes = node('div',undefined,'compare-notes');
+  notes.append(
+    node('p',T('Measurements: playback, time after release, and camera pitch. Result: manual observation.',
+      '测量数据包括动画播放时间、松键后时间和相机俯仰角。结果来自人工观察。')),
+    node('p',T('Interpretation: a difference alone cannot explain clipping or establish a Pose Search exclusion range.',
+      '判断时请结合原始画面。差值本身无法解释穿模原因，也无法确定 Pose Search 排除区间。'))
+  );
+  root.append(grid,notes);
+}
+$('pin').onclick = () => {
+  if (!chosen) return;
+  if (pins.includes(chosen)) pins = pins.filter(row => row !== chosen);
+  else if (pins.length < 2) pins.push(chosen);
+  updatePin();
+  renderComparison();
+};
+$('clearCompare').onclick = () => {
+  pins = [];
+  updatePin();
+  renderComparison();
+  $('pin').focus();
+};
+
+const guidedPair = demoRows.filter(row => row.sequence === 'Demo_Stop_Right' &&
+  row.batch === 'A' && ['T04','T08'].includes(row.trial));
+function renderGuide() {
+  const title = [
+    T('Same time after release','相同的松键后时间'),
+    T('Different animation positions','不同的动画播放位置'),
+    T('Compare the two trials','对照两条试次')
+  ][guideIndex];
+  $('guideStep').textContent = (guideIndex+1)+' / 3 · '+title;
+  const box = $('guideText');
+  box.replaceChildren();
+  $('guidePrev').disabled = guideIndex===0;
+  $('guideNext').textContent = guideIndex===2 ? T('Finish','完成') : T('Next','下一步');
+  if (guideIndex===2) {
+    box.append(node('p',T('The labels differ at the same release time. Replay the chosen frames and check the active pose and blend before drawing a conclusion.',
+      '两次试次的松键后时间相同，人工标签却不同。请回看所选帧、核对实际姿势和混合过程，再判断原因。')));
+    const pair = node('div');
+    renderPair(pair,guidedPair);
+    box.append(pair);
+    return;
+  }
+  const releaseView = guideIndex===0;
+  const key = releaseView ? elapsed : playback;
+  const limit = releaseView ? 0.5 : 2;
+  const note = releaseView ?
+    T('Both trials were observed 0.350 s after release with a camera pitch of −80°. Next, compare where each animation was playing.',
+      '两次都在松键后 0.350 秒观察，相机俯仰角都是 −80°。下一步看动画分别播放到哪里。') :
+    T('The input clock and animation clock start at different events. At the same release time, T04 is at 0.910 s while T08 is at 1.550 s.',
+      '输入和动画各有自己的计时起点。松键后时间相同时，T04 的动画播到 0.910 秒，T08 则播到 1.550 秒。');
+  const plot = node('div',undefined,'guide-plot');
+  for (const trial of guidedPair) {
+    const lane = node('div',undefined,'mini');
+    const mark = node('span',seconds(trial[key]));
+    mark.style.left = 100*trial[key]/limit+'%';
+    lane.append(mark);
+    plot.append(node('strong',trial.trial),lane);
+  }
+  const scale = node('div',undefined,'mini-scale');
+  scale.append(node('span','0 s'),node('span',limit+' s'));
+  plot.append(node('span'),scale);
+  box.append(node('p',note),plot);
+}
+function closeGuide() {
+  $('guided').hidden = true;
+  $('guideStart').setAttribute('aria-expanded','false');
+  $('guideStart').textContent = T('Replay Guided Demo','重新体验引导演示');
+  $('guideStart').dataset.t = 'Replay Guided Demo|重新体验引导演示';
+  $('guideStart').focus();
+}
+$('guideStart').onclick = () => {
+  if ($('guided').hidden) guideIndex = 0;
+  $('guided').hidden = false;
+  $('guideStart').setAttribute('aria-expanded','true');
+  renderGuide();
+  $('guideTitle').focus();
+};
+$('guidePrev').onclick = () => {
+  if (guideIndex>0) guideIndex--;
+  renderGuide();
+  if (!guideIndex) $('guideNext').focus();
+};
+$('guideNext').onclick = () => {
+  if (guideIndex===2) closeGuide();
+  else { guideIndex++; renderGuide(); }
+};
+$('guideExit').onclick = $('guideSkip').onclick = closeGuide;
+$('guideRestart').onclick = () => {
+  guideIndex = 0;
+  renderGuide();
+  $('guideTitle').focus();
+};
+$('guided').onkeydown = event => {
+  if (event.key==='Escape') { event.preventDefault(); closeGuide(); }
+};
+let redraw;
+window.addEventListener('resize',()=>{clearTimeout(redraw);redraw=setTimeout(draw,100)});
+localize(true);
+
+</script>
+</body></html>
