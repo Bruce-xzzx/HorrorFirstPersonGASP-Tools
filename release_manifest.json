@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "project": "HorrorFirstPersonGASP",
+  "release": "0.4.0-alpha.1",
+  "hash_algorithm": "sha256",
+  "generated_by": "tools/check_release.py --write-manifest",
+  "included_files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "f89164efc0befb990a06d9f0f88f832343a84ca7b8a01c0e23673dec9ecd85f3",
+      "bytes": 88
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "sha256": "1df1ff9b81508648c72c3a2c8a576f35e97ed5f10937467dada6880b7c0274d1",
+      "bytes": 1005
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "sha256": "9c8df0859f566e6a2a81f957426197398bb7b6befcb6136928979fff8b2478bb",
+      "bytes": 562
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "2d3dac8da5df43933da7f8e1f5f009ff515505696b3186089017dbca84219ae0",
+      "bytes": 596
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "sha256": "dafe08e73eb6a84dfc85b2394a1ffa86a7c803c9a6a1671ca30d76eabafb0a4c",
+      "bytes": 6185
+    },
+    {
+      "path": "ASSET_LICENSES.md",
+      "sha256": "1cf072209b3367e6c804b69147394d00cb4e93629774ef44edce9d684d5fd275",
+      "bytes": 1072
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "c51a9477d3fc09374ed89557e89814b31e7eaf85fff085ce80c3e1fc01d45c76",
+      "bytes": 5336
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "1d4484104d6183e41f1e39e03b33d1cd6be0b5705c6d33dc3cd192a2aaec43aa",
+      "bytes": 1368
+    },
+    {
+      "path": "INSTALLATION.md",
+      "sha256": "9d266a7e22765bbe369971434200df6f6f39a4844e2b917fa0c2b720a569f7fb",
+      "bytes": 8633
+    },
+    {
+      "path": "KNOWN_LIMITATIONS.md",
+      "sha256": "cae26e856489a0a88a32a5220b45085fca35123052fd286912689475e1f9bd38",
+      "bytes": 3644
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "db08d82442498b70764aa3c579677fc194ffbcc842132e6f4a67f0f68430d7d8",
+      "bytes": 1067
+    },
+    {
+      "path": "MANIFEST.md",
+      "sha256": "c6e52e4f037642787383f382f63d3aa5362e8e4fd4c5100af346f5cf12bab400",
+      "bytes": 722
+    },
+    {
+      "path": "Plugins/GASPStopRecorder/GASPStopRecorder.uplugin",
+      "sha256": "7491dd2ae82e95904931153e9db3ec65c1672e630c0ff7d68afde903191c7abf",
+      "bytes": 628
+    },
+    {
+      "path": "Plugins/GASPStopRecorder/Source/GASPStopRecorder/GASPStopRecorder.Build.cs",
+      "sha256": "f22f8262a228ddbc724fa06e09c81c5990c693ab761ce2e1545cd5ac8cfb5dd1",
+      "bytes": 436
+    },
+    {
+      "path": "Plugins/GASPStopRecorder/Source/GASPStopRecorder/Private/GASPStopRecorder.cpp",
+      "sha256": "64bea3f5b1ba825873da04468af377e81b563e8f81297790ff10b347314e95a8",
+      "bytes": 11269
+    },
+    {
+      "path": "Plugins/GASPStopRecorder/Source/GASPStopRecorder/Private/StopFrame.cpp",
+      "sha256": "a18f1f230cda579ba5d86da92abd02842115608287a747b461fd4c412ad03473",
+      "bytes": 4958
+    },
+    {
+      "path": "Plugins/GASPStopRecorder/Source/GASPStopRecorder/Private/StopFrame.h",
+      "sha256": "7583e0eb29292654edeabb0e42f8549e65b763a4e2c556a613e40901b2213dfc",
+      "bytes": 1258
+    },
+    {
+      "path": "Plugins/GASPStopRecorder/Source/GASPStopRecorder/Private/StopWriter.cpp",
+      "sha256": "572352f218c1b6a5c2b55ffb3f8b829ad2547a77aed43e0408ebb54127ab6e60",
+      "bytes": 4739
+    },
+    {
+      "path": "README.md",
+      "sha256": "43296d324a91635d90967fd0412317a784039ac9c0ed2bfe4862718bba395e34",
+      "bytes": 4529
+    },
+    {
+      "path": "README.zh-CN.md",
+      "sha256": "c6d600121fbad8ff9f84be00d2f4512c26abefb93c3089ae9cf482b2ba6f4e8a",
+      "bytes": 4212
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "sha256": "4a9f9fa496689331e7cce0d317c9fef9a29c51a0bba899625c840f85699c9466",
+      "bytes": 1870
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "e4d82f10a22d5e1a833d2834e9b51f8b0ad12f4ae0c558383af3997560bea7b5",
+      "bytes": 812
+    },
+    {
+      "path": "TESTING.md",
+      "sha256": "d6bb2fdbf1d00a41828044c0ebd4bf9d4193f2f18335e4a430ca82672df8d026",
+      "bytes": 3802
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "e40354453f38a8f4e04fc6d42cd6cb3458a77eea73ab2beda18bb8121fbdf607",
+      "bytes": 2833
+    },
+    {
+      "path": "docs/CLEAN_PROJECT_REPRO_PLAN.md",
+      "sha256": "489fa5bcb2759a873fb60e89b37bc5d712bc83faf68117bce12e98df895c3ce7",
+      "bytes": 15431
+    },
+    {
+      "path": "docs/REPRODUCIBILITY_MATRIX.md",
+      "sha256": "7c1b4f3fa229e1b40dba3bc38143928d8cd744be219f1f8d27e183402875e1db",
+      "bytes": 10853
+    },
+    {
+      "path": "docs/TUTORIALS.md",
+      "sha256": "7da95bf0b0d7f782c5fcca0f3e283d9e41190d215d750959a90f53e78c414a72",
+      "bytes": 1185
+    },
+    {
+      "path": "docs/camera_micro_motion.md",
+      "sha256": "bafa68b1208e59076a114990d6baf02473195d9f88542eb099a4e767ac032a76",
+      "bytes": 6601
+    },
+    {
+      "path": "docs/evidence.md",
+      "sha256": "2e0ec62d504b3de449bb9fbd5726612c09752e829609c66a50c74b915fa569b6",
+      "bytes": 8697
+    },
+    {
+      "path": "docs/first_person_setup.md",
+      "sha256": "ee96b2aba792e2fda2894b581c87f35879ab755218bca8c76497d5e6396b8163",
+      "bytes": 13145
+    },
+    {
+      "path": "docs/hla_integration.md",
+      "sha256": "7f3b6413e3561c4737891c84eb86e54d747bdd15e0e962667f611bb3367b5c7b",
+      "bytes": 1585
+    },
+    {
+      "path": "docs/horror_locomotion.md",
+      "sha256": "8f5b6e9a46eaa5c3523590bcd5874d1be62fe7eae9319f9d883f0df2b0a10ebc",
+      "bytes": 7788
+    },
+    {
+      "path": "docs/media/stop-review-demo.gif",
+      "sha256": "cfebc2fae692f3d3a7a02a10c35b5eb4295581a250dd5228e8c44176d964528a",
+      "bytes": 193275
+    },
+    {
+      "path": "docs/motion_matching_stop_safety.md",
+      "sha256": "29e8b90f7f8a88fe34d552165134153948dc1c1da140ed6a4e859b610cfb16fc",
+      "bytes": 10151
+    },
+    {
+      "path": "docs/recorder_install_acceptance.md",
+      "sha256": "31fc0eab40646d23a27d841764f85b93f7429c839d57469e29550977bf205f62",
+      "bytes": 4815
+    },
+    {
+      "path": "docs/recorder_time_semantics.md",
+      "sha256": "4a055be127019ef1a6af5b3265c6a739918c7fe4009ae595a0a331777c7990fe",
+      "bytes": 3940
+    },
+    {
+      "path": "docs/recorder_validation.md",
+      "sha256": "43e512ae093c5a41673eb96a10250b12a628d296f57a74db1e5715557eb72ca2",
+      "bytes": 11205
+    },
+    {
+      "path": "docs/reproducibility.md",
+      "sha256": "aec8b1c0b619f303125765ff283b0d6447e4c676628c263c114c3d22760a6769",
+      "bytes": 2220
+    },
+    {
+      "path": "docs/stop_recorder.md",
+      "sha256": "00ad41ee6298726b31f11682cb64751b19535fd2a54a5bc146655a899e350283",
+      "bytes": 9492
+    },
+    {
+      "path": "docs/stop_recorder.zh-CN.md",
+      "sha256": "f52e1f014cd19db4f9f275c2fa26779c70b62edc262319dd85ae2709f54be7f8",
+      "bytes": 8898
+    },
+    {
+      "path": "docs/troubleshooting.md",
+      "sha256": "e80f5dac3b0ee1233e7230ca261df1eff20b1df11b2916b8cce956aee0f9ee10",
+      "bytes": 3428
+    },
+    {
+      "path": "examples/README.md",
+      "sha256": "d75791c19c7ba6f37e4396ee1709ba3feafa683d2b5492de3158017a8d5a82ab",
+      "bytes": 4722
+    },
+    {
+      "path": "examples/evidence_record.schema.json",
+      "sha256": "3a972b08c3e98e569771c2218e5a9122da85e8bba14da76acdaf2cde01ca2b6c",
+      "bytes": 1962
+    },
+    {
+      "path": "examples/stop-recorder-synthetic/README.md",
+      "sha256": "c4eea0e9f4d6c4c9e12f4631e472254cda07de8ec838ff7db7d23f54048b2179",
+      "bytes": 1316
+    },
+    {
+      "path": "examples/stop-recorder-synthetic/README.zh-CN.md",
+      "sha256": "cab01d01ff01c66f5827388bd3365287ebf3189db8ba1f06896420236f8e9c38",
+      "bytes": 1155
+    },
+    {
+      "path": "examples/stop-recorder-synthetic/T0001.json",
+      "sha256": "5d69e3d204028c05ab0d9aa28f6500fd2316e9cdf7c4c081096bb6be332eb82a",
+      "bytes": 4310
+    },
+    {
+      "path": "examples/stop-recorder-synthetic/T0002.json",
+      "sha256": "696f89a015a774dda81f4634d3585264ecaf180a9c1f11ee2f3ff1db6a985a08",
+      "bytes": 3827
+    },
+    {
+      "path": "examples/synthetic_stop_trials.json",
+      "sha256": "d114bf748733bd9078e7646f3b07d87c1935edd6477c63e80f723d8f62925fdf",
+      "bytes": 1332
+    },
+    {
+      "path": "tests/README.md",
+      "sha256": "de0cce3e2c798cb291b328ee2d3914a1c2b2b218a9ca8cfc9ce036e2392a5f46",
+      "bytes": 237
+    },
+    {
+      "path": "tests/test_check_release.py",
+      "sha256": "1e69f29b43a21618aff446ced1e95e2694c7aa6524c83511e09e06c2d2c474b5",
+      "bytes": 9324
+    },
+    {
+      "path": "tests/test_stop_recorder.py",
+      "sha256": "27e021270eda8b0fa121035d998df5ddadfe9e9f69df4feb021f1f52b019b029",
+      "bytes": 8777
+    },
+    {
+      "path": "tools/README.md",
+      "sha256": "a417089c6ae088ba20fdcb24e45e4906c764780f906492185e74c1a422458d9d",
+      "bytes": 288
+    },
+    {
+      "path": "tools/check_release.py",
+      "sha256": "13e242dff9dff5a9e23491c9cf19ad4a6ef5b9ff61d1e16420c340733dc2540d",
+      "bytes": 21266
+    },
+    {
+      "path": "tools/stop-review/GASP-Stop-Review.html",
+      "sha256": "543722be541d7d4369e603ba915bbe5df17afd6ddecade22f9ea84b06cc5c436",
+      "bytes": 43174
+    },
+    {
+      "path": "tools/stop-review/README.md",
+      "sha256": "7fe24e08a5df0f1fce7926833a99a48ef81516270c1fa8e43d490fce6c2a260e",
+      "bytes": 6146
+    },
+    {
+      "path": "tools/stop-review/README.zh-CN.md",
+      "sha256": "a1b75bf99d479d2bd71a17cecfbe15d2878ca0b03d06fdddae7e8922801ad075",
+      "bytes": 5460
+    },
+    {
+      "path": "tools/stop-review/browser.cjs",
+      "sha256": "a3a2f7cf39e009876e45062ec4da0aa528b6a6dfd34946b8445a72e26f92df98",
+      "bytes": 13907
+    },
+    {
+      "path": "tools/stop-review/example.csv",
+      "sha256": "f9379694d708ba44ad20f2dafa29cd0b679cb93d80a62b21f7bb123852a27ebc",
+      "bytes": 1061
+    },
+    {
+      "path": "tools/stop-review/smoke.cjs",
+      "sha256": "4c209dd571818c602330874c821f82c56b56c1da9c42e301831821f69799d10f",
+      "bytes": 7154
+    },
+    {
+      "path": "tools/stop-review/template.csv",
+      "sha256": "2305bac904710f102784cbac391a26a69b1a60837728a3e0254ff91464ec9f20",
+      "bytes": 72
+    },
+    {
+      "path": "tools/stop-review/tests.cjs",
+      "sha256": "78f383d96bf28b1f267d4681ecfda3cc98a4cbf51c5364aea6749467a2b31df0",
+      "bytes": 4662
+    },
+    {
+      "path": "tools/stop_recorder.py",
+      "sha256": "e8c95856e4360e60685bce65146b538fc3020a94f235c8650e6f32f1eecf9828",
+      "bytes": 9962
+    }
+  ],
+  "excluded_categories": [
+    "Epic GASP original assets",
+    "modified or derived animations and databases",
+    "Chooser and Blueprint assets",
+    "meshes, skeletons, textures, and maps",
+    "packaged builds and backups",
+    "raw screenshots, recordings, logs, and traces",
+    "HLA, exporter, and screenshot-triage source"
+  ],
+  "notes": [
+    "The manifest lists included files only; it is not a license grant.",
+    "The release task did not re-run Unreal Engine tests."
+  ]
+}

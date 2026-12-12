@@ -1,0 +1,54 @@
+{
+  "synthetic": true,
+  "description": "Synthetic trial matrix for documentation and checker tests. Not production evidence.",
+  "trials": [
+    {
+      "trial_id": "S01",
+      "gait": "walk",
+      "approach_seconds": 0.5,
+      "camera_pitch_deg": -80,
+      "fps_cap": 30,
+      "expected_review": "early stop and settled frames"
+    },
+    {
+      "trial_id": "S02",
+      "gait": "jog",
+      "approach_seconds": 1.0,
+      "camera_pitch_deg": -70,
+      "fps_cap": 60,
+      "expected_review": "release phase and blend"
+    },
+    {
+      "trial_id": "S03",
+      "gait": "sprint",
+      "approach_seconds": 2.0,
+      "camera_pitch_deg": 0,
+      "fps_cap": 120,
+      "expected_review": "selected time and third-person stop"
+    },
+    {
+      "trial_id": "S04",
+      "gait": "walk",
+      "approach_seconds": 3.0,
+      "camera_pitch_deg": 0,
+      "fps_cap": 60,
+      "expected_review": "long approach and settled pose"
+    },
+    {
+      "trial_id": "S05",
+      "gait": "jog",
+      "approach_seconds": 0.5,
+      "camera_pitch_deg": -80,
+      "fps_cap": 30,
+      "expected_review": "forced review frame"
+    },
+    {
+      "trial_id": "S06",
+      "gait": "sprint",
+      "approach_seconds": 1.0,
+      "camera_pitch_deg": -70,
+      "fps_cap": 60,
+      "expected_review": "unknown metadata example"
+    }
+  ]
+}

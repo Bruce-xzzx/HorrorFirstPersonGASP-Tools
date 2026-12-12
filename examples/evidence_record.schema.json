@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visual regression evidence record",
+  "description": "Minimum metadata for a screenshot or animation evidence record.",
+  "type": "object",
+  "required": [
+    "run_id",
+    "trial_id",
+    "synthetic",
+    "capture_path",
+    "sha256",
+    "metadata_status"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "trial_id": {
+      "type": "string"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "capture_path": {
+      "type": "string",
+      "description": "Repository-relative path or an explicitly redacted placeholder."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "metadata_status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "partial",
+        "unknown"
+      ]
+    },
+    "scenario": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "game_time_s": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "frame_number": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "action_state": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "selected_database": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "selected_sequence": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "selected_time_s": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "seconds_since_release": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "camera_pitch_deg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "test_result": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "review_priority": {
+      "type": "string",
+      "enum": [
+        "failure",
+        "state_change",
+        "forced",
+        "representative",
+        "unknown"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

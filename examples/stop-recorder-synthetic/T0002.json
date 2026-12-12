@@ -1,0 +1,182 @@
+{
+  "schema": "gsr/1",
+  "run": "53594e54484554494300000000000001",
+  "engine": "Synthetic (no engine runtime)",
+  "provenance": "Synthetic. Invented samples and asset names.",
+  "action": "/Synthetic/IA_Move.IA_Move",
+  "pre_s": 0.25,
+  "post_s": 0.5,
+  "end_reason": "complete",
+  "trial": 2,
+  "release_frame": 201,
+  "frames": [
+    {
+      "frame": 200,
+      "monotonic_s": 21.75,
+      "game_s": 7.75,
+      "delta_s": 0.25,
+      "forward": 1,
+      "right": 0,
+      "release_trial": null,
+      "since_release_s": -0.25,
+      "velocity_cm_s": [
+        360,
+        0,
+        0
+      ],
+      "accel_cm_s2": [
+        800,
+        0,
+        0
+      ],
+      "mode": 1,
+      "custom_mode": null,
+      "camera_cm": [
+        10,
+        0,
+        165
+      ],
+      "pitch_deg": -40,
+      "yaw_deg": 0,
+      "roll_deg": 0,
+      "motion_status": "observed",
+      "search": {
+        "database": "/Synthetic/PSDB_Stop.PSDB_Stop",
+        "asset": "/Synthetic/Sequences/Synthetic_Run.Synthetic_Run",
+        "time_s": 0.6,
+        "pose_index": 18,
+        "jumped": false,
+        "mirrored": false
+      },
+      "players": [
+        {
+          "asset": "/Synthetic/Sequences/Synthetic_Run.Synthetic_Run",
+          "time_s": 0.8
+        }
+      ]
+    },
+    {
+      "frame": 201,
+      "monotonic_s": 22,
+      "game_s": 8,
+      "delta_s": 0.25,
+      "forward": 0,
+      "right": 0,
+      "release_trial": 2,
+      "since_release_s": 0,
+      "velocity_cm_s": [
+        180,
+        0,
+        0
+      ],
+      "accel_cm_s2": [
+        0,
+        0,
+        0
+      ],
+      "mode": 1,
+      "custom_mode": null,
+      "camera_cm": null,
+      "pitch_deg": null,
+      "yaw_deg": null,
+      "roll_deg": null,
+      "motion_status": "no_current_player_tick",
+      "search": null,
+      "players": []
+    },
+    {
+      "frame": 202,
+      "monotonic_s": 22.25,
+      "game_s": 8.25,
+      "delta_s": 0.25,
+      "forward": 0,
+      "right": 0,
+      "release_trial": null,
+      "since_release_s": 0.25,
+      "velocity_cm_s": [
+        0,
+        0,
+        0
+      ],
+      "accel_cm_s2": [
+        0,
+        0,
+        0
+      ],
+      "mode": 1,
+      "custom_mode": null,
+      "camera_cm": [
+        10,
+        0,
+        165
+      ],
+      "pitch_deg": -40,
+      "yaw_deg": 0,
+      "roll_deg": 0,
+      "motion_status": "observed",
+      "search": {
+        "database": "/Synthetic/PSDB_Stop.PSDB_Stop",
+        "asset": "/Synthetic/Sequences/Synthetic_Stop.Synthetic_Stop",
+        "time_s": 0.55,
+        "pose_index": 16,
+        "jumped": true,
+        "mirrored": false
+      },
+      "players": [
+        {
+          "asset": "/Synthetic/Sequences/Synthetic_Stop.Synthetic_Stop",
+          "time_s": 0.75
+        }
+      ]
+    },
+    {
+      "frame": 203,
+      "monotonic_s": 22.5,
+      "game_s": 8.5,
+      "delta_s": 0.25,
+      "forward": 0,
+      "right": 0,
+      "release_trial": null,
+      "since_release_s": 0.5,
+      "velocity_cm_s": [
+        0,
+        0,
+        0
+      ],
+      "accel_cm_s2": [
+        0,
+        0,
+        0
+      ],
+      "mode": 1,
+      "custom_mode": null,
+      "camera_cm": [
+        10,
+        0,
+        165
+      ],
+      "pitch_deg": -40,
+      "yaw_deg": 0,
+      "roll_deg": 0,
+      "motion_status": "observed",
+      "search": {
+        "database": "/Synthetic/PSDB_Stop.PSDB_Stop",
+        "asset": "/Synthetic/Sequences/Synthetic_Idle.Synthetic_Idle",
+        "time_s": 0.2,
+        "pose_index": 6,
+        "jumped": true,
+        "mirrored": false
+      },
+      "players": [
+        {
+          "asset": "/Synthetic/Sequences/Synthetic_Idle.Synthetic_Idle",
+          "time_s": 0.32
+        },
+        {
+          "asset": "/Synthetic/Sequences/Synthetic_Stop.Synthetic_Stop",
+          "time_s": 0.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "GASP Stop Recorder",
+  "Description": "Opt-in forward-release windows for first-person Motion Matching diagnostics.",
+  "Category": "Animation",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "Modules": [
+    { "Name": "GASPStopRecorder", "Type": "Runtime", "LoadingPhase": "Default",
+      "TargetConfigurationAllowList": ["Development", "DebugGame", "Debug"] }
+  ],
+  "Plugins": [
+    { "Name": "PoseSearch", "Enabled": true },
+    { "Name": "BlendStack", "Enabled": true },
+    { "Name": "EnhancedInput", "Enabled": true }
+  ]
+}
