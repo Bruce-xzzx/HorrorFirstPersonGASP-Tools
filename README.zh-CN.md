@@ -8,7 +8,7 @@
 
 **UE5 → Stop Recorder → JSON → CSV → Stop Review → 人工复核**
 
-[下载 Stop Review](tools/stop-review/GASP-Stop-Review.html) · [试用合成 JSON](examples/stop-recorder-synthetic/README.zh-CN.md) · [安装 Recorder](docs/stop_recorder.zh-CN.md) · [教程](docs/TUTORIALS.md)
+**[在线体验](https://bruce-xzzx.github.io/HorrorFirstPersonGASP-Tools/)** · [下载 Stop Review](tools/stop-review/GASP-Stop-Review.html) · [试用合成 JSON](examples/stop-recorder-synthetic/README.zh-CN.md) · [安装 Recorder](docs/stop_recorder.zh-CN.md) · [教程](docs/TUTORIALS.md)
 
 ![Stop Review 合成演示，使用动画播放和松键后两条时间轴对照 T04 和 T08。](docs/media/stop-review-demo.gif)
 
@@ -18,7 +18,7 @@
 
 | 你已有 | 从这里开始 |
 | --- | --- |
-| 浏览器 | [下载独立 HTML](tools/stop-review/GASP-Stop-Review.html)，在 GitHub 选择 **Download raw file**，用 Chrome 本地打开。若界面为英文，可点击右上角的 **中文**。点击**体验引导演示**，或手动将两条试次加入对比。 |
+| 浏览器 | 打开[在线体验](https://bruce-xzzx.github.io/HorrorFirstPersonGASP-Tools/)，点击**体验引导演示**。CSV 在浏览器本地处理。离线使用时，在 [独立 HTML](tools/stop-review/GASP-Stop-Review.html) 页面选择 **Download raw file**，再打开下载的文件。若界面为英文，可点击右上角的 **中文**。 |
 | Python 3.11 和浏览器 | [将两条合成 JSON 转成七列 CSV](examples/stop-recorder-synthetic/README.zh-CN.md)，然后在查看器选择**打开 CSV…**。 |
 | Windows、UE 5.4.4 和 C++ 工具链 | 在可写的官方 GASP 5.4 样例副本中[从源码编译 Recorder 0.1](docs/stop_recorder.zh-CN.md)。已验证的标准样例无需给 AnimBP 接线。采集后将 JSON 转成 CSV，结合录像人工复核。 |
 

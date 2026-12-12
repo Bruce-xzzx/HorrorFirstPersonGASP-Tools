@@ -97,13 +97,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "43296d324a91635d90967fd0412317a784039ac9c0ed2bfe4862718bba395e34",
-      "bytes": 4529
+      "sha256": "e5e050a14317fbec9722b4009a0897dc5c56394fb608bb08e3ca100986953c22",
+      "bytes": 4659
     },
     {
       "path": "README.zh-CN.md",
-      "sha256": "c6d600121fbad8ff9f84be00d2f4512c26abefb93c3089ae9cf482b2ba6f4e8a",
-      "bytes": 4212
+      "sha256": "cb826341dd5871c9968336578a6d5703337f40cffd0cddfc80ac7356eba7a91e",
+      "bytes": 4377
     },
     {
       "path": "RELEASE_NOTES.md",

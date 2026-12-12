@@ -8,7 +8,7 @@ I’m a high school student building a first-person horror game in UE5. After **
 
 **UE5 → Stop Recorder → JSON → CSV → Stop Review → Manual review**
 
-[Download Stop Review](tools/stop-review/GASP-Stop-Review.html) · [Try synthetic JSON](examples/stop-recorder-synthetic/README.md) · [Install Recorder](docs/stop_recorder.md) · [Guides](docs/TUTORIALS.md)
+**[Try Online Demo](https://bruce-xzzx.github.io/HorrorFirstPersonGASP-Tools/)** · [Download Stop Review](tools/stop-review/GASP-Stop-Review.html) · [Try synthetic JSON](examples/stop-recorder-synthetic/README.md) · [Install Recorder](docs/stop_recorder.md) · [Guides](docs/TUTORIALS.md)
 
 ![Synthetic demo comparing T04 and T08 on the playback and release axes in Stop Review.](docs/media/stop-review-demo.gif)
 
@@ -18,7 +18,7 @@ In the synthetic demo, T04 and T08 were both observed **0.350 s after release**,
 
 | You have | Start here |
 | --- | --- |
-| A browser | Open the [standalone HTML](tools/stop-review/GASP-Stop-Review.html) with **Download raw file**, then open it locally in Chrome. Choose **Try Guided Demo** or select and add two trials to comparison. The viewer runs offline in a single file. |
+| A browser | Open the [online demo](https://bruce-xzzx.github.io/HorrorFirstPersonGASP-Tools/) and choose **Try Guided Demo**. CSV files are processed in your browser. For offline use, save the [standalone HTML](tools/stop-review/GASP-Stop-Review.html) via **Download raw file** and open it locally. |
 | Python 3.11 and a browser | [Convert the two synthetic JSON trials](examples/stop-recorder-synthetic/README.md) and import the resulting seven-column CSV using **Open CSV…**. |
 | Windows, UE 5.4.4 and a C++ toolchain | [Build Recorder 0.1 from source](docs/stop_recorder.md) in a writable copy of the official GASP 5.4 sample. The verified stock setup required no AnimBP wiring. Record a stop, convert the JSON, and review footage and CSV together. |
 
